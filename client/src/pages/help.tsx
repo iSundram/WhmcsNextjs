@@ -149,7 +149,7 @@ export default function HelpPage() {
 
   return (
     <Layout title="Help & Support">
-      <div className="space-y-6 p-6 max-w-6xl mx-auto">
+      <div className="space-y-6 py-6 max-w-6xl mx-auto">
               {/* Header */}
               <div className="text-center space-y-4">
                 <div className="flex justify-center">
@@ -251,7 +251,7 @@ export default function HelpPage() {
                             <span className="text-sm text-muted-foreground">
                               {category.articles} articles
                             </span>
-                            <Button variant="ghost" size="sm">
+                            <Button variant="ghost" size="sm" data-clickable="true">
                               Browse
                               <ExternalLink className="ml-2 h-3 w-3" />
                             </Button>
@@ -278,7 +278,7 @@ export default function HelpPage() {
                           </div>
                         </CardHeader>
                         <CardContent>
-                          <Button className="w-full">
+                          <Button className="w-full" data-clickable="true">
                             {option.action}
                             <ExternalLink className="ml-2 h-4 w-4" />
                           </Button>
@@ -383,7 +383,7 @@ export default function HelpPage() {
                               required
                             />
                           </div>
-                          <Button type="submit" className="w-full">
+                          <Button type="submit" className="w-full" data-clickable="true">
                             <Mail className="mr-2 h-4 w-4" />
                             Send Message
                           </Button>

@@ -95,9 +95,9 @@ interface DashboardContentProps {
 
 export function DashboardContent({ onButtonClick }: DashboardContentProps) {
   return (
-    <div className="space-y-6 p-6 max-w-7xl mx-auto">
+    <div className="space-y-6 py-6 max-w-7xl mx-auto">
       {/* Header Section */}
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h1 className="text-3xl font-bold text-foreground" data-testid="text-dashboard-title">
             Dashboard Overview
@@ -106,12 +106,13 @@ export function DashboardContent({ onButtonClick }: DashboardContentProps) {
             Monitor your application's performance and user engagement in real-time
           </p>
         </div>
-        <div className="flex gap-2">
+        <div className="flex flex-col gap-2 sm:flex-row">
           <Button 
             variant="outline"
             onClick={() => onButtonClick("refresh-data")}
             data-testid="button-refresh-data"
             data-clickable="true"
+            className="w-full sm:w-auto"
           >
             <Activity className="mr-2 h-4 w-4" />
             Refresh
@@ -120,6 +121,7 @@ export function DashboardContent({ onButtonClick }: DashboardContentProps) {
             onClick={() => onButtonClick("export-data")}
             data-testid="button-export-data"
             data-clickable="true"
+            className="w-full sm:w-auto"
           >
             <Download className="mr-2 h-4 w-4" />
             Export Data

@@ -40,7 +40,7 @@ export function Layout({ children, title = "DashVault" }: LayoutProps) {
             </div>
           </div>
         </header>
-        <main className="flex-1 overflow-auto bg-background pb-16">
+        <main className="flex-1 overflow-auto bg-background pb-20 px-4 sm:px-6 lg:px-8">
           {children}
         </main>
         <MobileBottomNav />
@@ -70,7 +70,7 @@ export function Layout({ children, title = "DashVault" }: LayoutProps) {
               </div>
             </div>
           </header>
-          <main className="flex-1 overflow-auto bg-background">
+          <main className="flex-1 overflow-auto bg-background px-4 sm:px-6 lg:px-8">
             {children}
           </main>
         </div>

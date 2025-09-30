@@ -53,42 +53,47 @@ export default function SettingsPage() {
 
   return (
     <Layout title="Settings">
-      <div className="space-y-6 p-6 max-w-4xl mx-auto">
+      <div className="space-y-6 py-6 max-w-4xl mx-auto">
               {/* Header */}
-              <div className="flex items-center justify-between">
+              <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                 <div>
                   <h1 className="text-3xl font-bold text-foreground">Settings</h1>
                   <p className="text-muted-foreground">
                     Manage your account settings and application preferences
                   </p>
                 </div>
-                <Button onClick={handleSaveSettings}>
+                <Button onClick={handleSaveSettings} data-clickable="true" className="w-full sm:w-auto">
                   <Save className="mr-2 h-4 w-4" />
                   Save Changes
                 </Button>
               </div>
 
               <Tabs defaultValue="profile" className="space-y-6">
-                <TabsList className="grid w-full grid-cols-5">
+                <TabsList className="grid w-full grid-cols-2 md:grid-cols-5">
                   <TabsTrigger value="profile" className="flex items-center gap-2">
                     <User className="h-4 w-4" />
-                    Profile
+                    <span className="hidden sm:inline">Profile</span>
+                    <span className="sm:hidden">Profile</span>
                   </TabsTrigger>
                   <TabsTrigger value="security" className="flex items-center gap-2">
                     <Shield className="h-4 w-4" />
-                    Security
+                    <span className="hidden sm:inline">Security</span>
+                    <span className="sm:hidden">Security</span>
                   </TabsTrigger>
                   <TabsTrigger value="notifications" className="flex items-center gap-2">
                     <Bell className="h-4 w-4" />
-                    Notifications
+                    <span className="hidden sm:inline">Notifications</span>
+                    <span className="sm:hidden">Alerts</span>
                   </TabsTrigger>
                   <TabsTrigger value="appearance" className="flex items-center gap-2">
                     <Palette className="h-4 w-4" />
-                    Appearance
+                    <span className="hidden sm:inline">Appearance</span>
+                    <span className="sm:hidden">Theme</span>
                   </TabsTrigger>
-                  <TabsTrigger value="system" className="flex items-center gap-2">
+                  <TabsTrigger value="system" className="flex items-center gap-2 col-span-2 md:col-span-1">
                     <Database className="h-4 w-4" />
-                    System
+                    <span className="hidden sm:inline">System</span>
+                    <span className="sm:hidden">System</span>
                   </TabsTrigger>
                 </TabsList>
 

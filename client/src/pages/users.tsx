@@ -120,21 +120,21 @@ export default function UsersPage() {
 
   return (
     <Layout title="Users">
-      <div className="space-y-6 p-6 max-w-7xl mx-auto">
+      <div className="space-y-6 py-6 max-w-7xl mx-auto">
               {/* Header */}
-              <div className="flex items-center justify-between">
+              <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                 <div>
                   <h1 className="text-3xl font-bold text-foreground">User Management</h1>
                   <p className="text-muted-foreground">
                     Manage user accounts, permissions, and access levels
                   </p>
                 </div>
-                <div className="flex gap-2">
-                  <Button variant="outline">
+                <div className="flex flex-col gap-2 sm:flex-row">
+                  <Button variant="outline" data-clickable="true" className="w-full sm:w-auto">
                     <Filter className="mr-2 h-4 w-4" />
                     Filter
                   </Button>
-                  <Button>
+                  <Button data-clickable="true" className="w-full sm:w-auto">
                     <UserPlus className="mr-2 h-4 w-4" />
                     Add User
                   </Button>
@@ -197,14 +197,14 @@ export default function UsersPage() {
                       {filteredUsers.length > 0 ? (
                         <div className="space-y-4">
                           {filteredUsers.map((user) => (
-                            <div key={user.id} className="flex items-center justify-between p-4 border rounded-lg hover:shadow-md transition-shadow">
-                              <div className="flex items-center space-x-4">
-                                <Avatar>
+                            <div key={user.id} className="flex flex-col gap-4 p-4 border rounded-lg hover:shadow-md transition-shadow sm:flex-row sm:items-center sm:justify-between">
+                              <div className="flex items-start space-x-4 sm:items-center">
+                                <Avatar className="flex-shrink-0">
                                   <AvatarImage src={user.avatar} alt={user.name} />
                                   <AvatarFallback>{user.name.split(' ').map(n => n[0]).join('')}</AvatarFallback>
                                 </Avatar>
-                                <div className="space-y-1">
-                                  <div className="flex items-center gap-2">
+                                <div className="space-y-1 min-w-0 flex-1">
+                                  <div className="flex flex-wrap items-center gap-2">
                                     <h3 className="font-semibold">{user.name}</h3>
                                     <Badge className={getRoleColor(user.role)}>
                                       {user.role}
@@ -213,10 +213,10 @@ export default function UsersPage() {
                                       {user.status}
                                     </Badge>
                                   </div>
-                                  <div className="flex items-center gap-4 text-sm text-muted-foreground">
+                                  <div className="flex flex-col gap-2 text-sm text-muted-foreground sm:flex-row sm:items-center sm:gap-4">
                                     <span className="flex items-center gap-1">
                                       <Mail className="h-3 w-3" />
-                                      {user.email}
+                                      <span className="truncate">{user.email}</span>
                                     </span>
                                     <span>{user.department}</span>
                                     <span className="flex items-center gap-1">
@@ -231,7 +231,7 @@ export default function UsersPage() {
                               </div>
                               <DropdownMenu>
                                 <DropdownMenuTrigger asChild>
-                                  <Button variant="ghost" size="sm">
+                                  <Button variant="ghost" size="sm" data-clickable="true" className="self-start sm:self-center">
                                     <MoreHorizontal className="h-4 w-4" />
                                   </Button>
                                 </DropdownMenuTrigger>

@@ -9,17 +9,17 @@ export function GoogleProgressBar() {
   return (
     <div className="fixed top-0 left-0 right-0 z-[100] h-1 bg-transparent">
       {/* Background bar - subtle */}
-      <div className="absolute inset-0 bg-blue-100/30" />
+      <div className="absolute inset-0 bg-blue-100/20" />
       
-      {/* Primary moving bar */}
+      {/* Primary moving bar - Blue only */}
       <motion.div
         className="absolute top-0 h-full"
         style={{
-          background: "linear-gradient(90deg, transparent 0%, #4285f4 40%, #34a853 70%, #4285f4 100%)",
-          width: "25%",
+          background: "linear-gradient(90deg, transparent 0%, #3b82f6 30%, #1d4ed8 70%, transparent 100%)",
+          width: "30%",
         }}
         initial={{ x: "-100%" }}
-        animate={{ x: "500%" }}
+        animate={{ x: "400%" }}
         transition={{
           duration: 2,
           ease: "easeInOut",
@@ -28,30 +28,30 @@ export function GoogleProgressBar() {
         }}
       />
       
-      {/* Secondary trailing bar for Google-like effect */}
+      {/* Secondary trailing bar - Lighter blue */}
       <motion.div
         className="absolute top-0 h-full"
         style={{
-          background: "linear-gradient(90deg, transparent 0%, #ea4335 20%, #fbbc05 50%, #34a853 80%, transparent 100%)",
-          width: "15%",
+          background: "linear-gradient(90deg, transparent 0%, #60a5fa 40%, #3b82f6 80%, transparent 100%)",
+          width: "20%",
         }}
         initial={{ x: "-50%" }}
-        animate={{ x: "600%" }}
+        animate={{ x: "550%" }}
         transition={{
-          duration: 2.2,
+          duration: 2.3,
           ease: "easeInOut",
           repeat: Infinity,
           repeatType: "loop",
-          delay: 0.3,
+          delay: 0.4,
         }}
       />
       
-      {/* Third subtle bar */}
+      {/* Third subtle bar - Dark blue */}
       <motion.div
         className="absolute top-0 h-full"
         style={{
-          background: "linear-gradient(90deg, transparent 0%, #4285f4 60%, transparent 100%)",
-          width: "10%",
+          background: "linear-gradient(90deg, transparent 0%, #1e40af 50%, #3b82f6 80%, transparent 100%)",
+          width: "15%",
         }}
         initial={{ x: "-30%" }}
         animate={{ x: "450%" }}
@@ -60,7 +60,7 @@ export function GoogleProgressBar() {
           ease: "easeInOut", 
           repeat: Infinity,
           repeatType: "loop",
-          delay: 0.6,
+          delay: 0.7,
         }}
       />
     </div>

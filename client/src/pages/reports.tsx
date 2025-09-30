@@ -65,21 +65,21 @@ export default function Reports() {
 
   return (
     <Layout title="Reports">
-      <div className="space-y-6 p-6 max-w-7xl mx-auto">
+      <div className="space-y-6 py-6 max-w-7xl mx-auto">
               {/* Header */}
-              <div className="flex items-center justify-between">
+              <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                 <div>
                   <h1 className="text-3xl font-bold text-foreground">Reports</h1>
                   <p className="text-muted-foreground">
                     Generate, view, and download comprehensive business reports
                   </p>
                 </div>
-                <div className="flex gap-2">
-                  <Button variant="outline" data-clickable="true">
+                <div className="flex flex-col gap-2 sm:flex-row">
+                  <Button variant="outline" data-clickable="true" className="w-full sm:w-auto">
                     <Filter className="mr-2 h-4 w-4" />
                     Filter
                   </Button>
-                  <Button onClick={handleGenerateReport} data-clickable="true">
+                  <Button onClick={handleGenerateReport} data-clickable="true" className="w-full sm:w-auto">
                     <FileText className="mr-2 h-4 w-4" />
                     Generate Report
                   </Button>
@@ -150,13 +150,13 @@ export default function Reports() {
                     <CardContent>
                       <div className="space-y-4">
                         {mockReports.map((report) => (
-                          <div key={report.id} className="flex items-center justify-between p-4 border rounded-lg">
-                            <div className="flex items-center space-x-4">
-                              <FileText className="h-8 w-8 text-primary" />
-                              <div>
+                          <div key={report.id} className="flex flex-col gap-4 p-4 border rounded-lg sm:flex-row sm:items-center sm:justify-between">
+                            <div className="flex items-start space-x-4 sm:items-center">
+                              <FileText className="h-8 w-8 text-primary flex-shrink-0" />
+                              <div className="min-w-0 flex-1">
                                 <h3 className="font-semibold">{report.title}</h3>
                                 <p className="text-sm text-muted-foreground">{report.description}</p>
-                                <div className="flex items-center gap-2 mt-1">
+                                <div className="flex flex-wrap items-center gap-2 mt-1">
                                   <Badge variant={report.status === 'completed' ? 'default' : 'secondary'}>
                                     {report.status}
                                   </Badge>
@@ -171,6 +171,8 @@ export default function Reports() {
                               size="sm"
                               onClick={() => handleDownloadReport(report.id)}
                               disabled={report.status !== 'completed'}
+                              data-clickable="true"
+                              className="w-full sm:w-auto"
                             >
                               <Download className="mr-2 h-4 w-4" />
                               Download
