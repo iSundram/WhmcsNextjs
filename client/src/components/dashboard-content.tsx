@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { Progress } from "@/components/ui/progress"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { DemoButtons } from "@/components/demo-buttons"
 import { ArrowUpRight, Users, DollarSign, TrendingUp, Download, Activity, Clock, Target, Zap, AlertCircle, CheckCircle, TrendingDown, FileText, BarChart3, Settings } from "lucide-react"
 import { LineChart, Line, AreaChart, Area, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, PieChart, Pie, Cell } from "recharts"
 
@@ -110,6 +111,7 @@ export function DashboardContent({ onButtonClick }: DashboardContentProps) {
             variant="outline"
             onClick={() => onButtonClick("refresh-data")}
             data-testid="button-refresh-data"
+            data-clickable="true"
           >
             <Activity className="mr-2 h-4 w-4" />
             Refresh
@@ -117,6 +119,7 @@ export function DashboardContent({ onButtonClick }: DashboardContentProps) {
           <Button 
             onClick={() => onButtonClick("export-data")}
             data-testid="button-export-data"
+            data-clickable="true"
           >
             <Download className="mr-2 h-4 w-4" />
             Export Data
@@ -456,6 +459,11 @@ export function DashboardContent({ onButtonClick }: DashboardContentProps) {
           </div>
         </CardContent>
       </Card>
+
+      {/* Loading Bar Demo Section */}
+      <div className="mt-8">
+        <DemoButtons />
+      </div>
     </div>
   )
 }
