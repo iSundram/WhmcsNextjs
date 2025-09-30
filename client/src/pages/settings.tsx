@@ -5,10 +5,7 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Switch } from "@/components/ui/switch"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar"
-import { AppSidebar } from "@/components/app-sidebar"
-import { ThemeToggle } from "@/components/theme-toggle"
-import { UserAvatar } from "@/components/user-avatar"
+import { Layout } from "@/components/layout"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Separator } from "@/components/ui/separator"
 import { Badge } from "@/components/ui/badge"
@@ -42,11 +39,6 @@ export default function SettingsPage() {
     timezone: "UTC-5"
   })
 
-  const style = {
-    "--sidebar-width": "14rem",
-    "--sidebar-width-icon": "4rem",
-  }
-
   const handleSaveSettings = () => {
     console.log("Saving settings...")
   }
@@ -60,19 +52,8 @@ export default function SettingsPage() {
   }
 
   return (
-    <SidebarProvider style={style as React.CSSProperties}>
-      <div className="flex h-screen w-full">
-        <AppSidebar />
-        <div className="flex flex-col flex-1">
-          <header className="flex items-center justify-between p-4 border-b bg-background">
-            <SidebarTrigger />
-            <div className="flex items-center gap-4">
-              <ThemeToggle />
-              <UserAvatar />
-            </div>
-          </header>
-          <main className="flex-1 overflow-auto bg-background">
-            <div className="space-y-6 p-6 max-w-4xl mx-auto">
+    <Layout title="Settings">
+      <div className="space-y-6 p-6 max-w-4xl mx-auto">
               {/* Header */}
               <div className="flex items-center justify-between">
                 <div>
@@ -466,10 +447,7 @@ export default function SettingsPage() {
                   </Card>
                 </TabsContent>
               </Tabs>
-            </div>
-          </main>
         </div>
-      </div>
-    </SidebarProvider>
+    </Layout>
   )
 }

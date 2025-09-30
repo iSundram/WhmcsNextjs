@@ -4,10 +4,7 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Badge } from "@/components/ui/badge"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar"
-import { AppSidebar } from "@/components/app-sidebar"
-import { ThemeToggle } from "@/components/theme-toggle"
-import { UserAvatar } from "@/components/user-avatar"
+import { Layout } from "@/components/layout"
 import { 
   HelpCircle, 
   Search, 
@@ -133,11 +130,6 @@ export default function HelpPage() {
     message: ""
   })
 
-  const style = {
-    "--sidebar-width": "14rem",
-    "--sidebar-width-icon": "4rem",
-  }
-
   const filteredFAQ = faqItems.filter(item =>
     item.question.toLowerCase().includes(searchTerm.toLowerCase()) ||
     item.answer.toLowerCase().includes(searchTerm.toLowerCase()) ||
@@ -156,19 +148,8 @@ export default function HelpPage() {
   }
 
   return (
-    <SidebarProvider style={style as React.CSSProperties}>
-      <div className="flex h-screen w-full">
-        <AppSidebar />
-        <div className="flex flex-col flex-1">
-          <header className="flex items-center justify-between p-4 border-b bg-background">
-            <SidebarTrigger />
-            <div className="flex items-center gap-4">
-              <ThemeToggle />
-              <UserAvatar />
-            </div>
-          </header>
-          <main className="flex-1 overflow-auto bg-background">
-            <div className="space-y-6 p-6 max-w-6xl mx-auto">
+    <Layout title="Help & Support">
+      <div className="space-y-6 p-6 max-w-6xl mx-auto">
               {/* Header */}
               <div className="text-center space-y-4">
                 <div className="flex justify-center">
@@ -463,10 +444,7 @@ export default function HelpPage() {
                   </div>
                 </TabsContent>
               </Tabs>
-            </div>
-          </main>
         </div>
-      </div>
-    </SidebarProvider>
+    </Layout>
   )
 }

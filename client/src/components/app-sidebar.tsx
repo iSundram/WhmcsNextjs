@@ -15,6 +15,8 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
 } from "@/components/ui/sidebar"
+import { useLocation } from "wouter"
+import { cn } from "@/lib/utils"
 
 // todo: remove mock functionality - replace with real navigation data
 const menuItems = [
@@ -50,8 +52,11 @@ interface AppSidebarProps {
 }
 
 export function AppSidebar({ collapsed = false }: AppSidebarProps) {
+  const [location, navigate] = useLocation()
+
   const handleNavigationClick = (item: typeof menuItems[0]) => {
     console.log(`Navigating to: ${item.title}`)
+    navigate(item.url)
   }
 
   return (
@@ -61,20 +66,24 @@ export function AppSidebar({ collapsed = false }: AppSidebarProps) {
           <SidebarGroupLabel>Navigation</SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
-              {menuItems.map((item) => (
-                <SidebarMenuItem key={item.title}>
-                  <SidebarMenuButton 
-                    asChild
-                    onClick={() => handleNavigationClick(item)}
-                    data-testid={`link-${item.title.toLowerCase()}`}
-                  >
-                    <a href={item.url}>
+              {menuItems.map((item) => {
+                const isActive = location === item.url
+                
+                return (
+                  <SidebarMenuItem key={item.title}>
+                    <SidebarMenuButton 
+                      onClick={() => handleNavigationClick(item)}
+                      data-testid={`link-${item.title.toLowerCase()}`}
+                      className={cn(
+                        isActive && "bg-sidebar-accent text-sidebar-accent-foreground"
+                      )}
+                    >
                       <item.icon />
                       <span>{item.title}</span>
-                    </a>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
-              ))}
+                    </SidebarMenuButton>
+                  </SidebarMenuItem>
+                )
+              })}
             </SidebarMenu>
           </SidebarGroupContent>
         </SidebarGroup>

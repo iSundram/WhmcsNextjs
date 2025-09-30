@@ -2,10 +2,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar"
-import { AppSidebar } from "@/components/app-sidebar"
-import { ThemeToggle } from "@/components/theme-toggle"
-import { UserAvatar } from "@/components/user-avatar"
+import { Layout } from "@/components/layout"
 import { FileText, Download, Calendar, Users, DollarSign, TrendingUp, Filter } from "lucide-react"
 import { BarChart, Bar, LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from "recharts"
 
@@ -58,11 +55,6 @@ const reportChartData = [
 ]
 
 export default function Reports() {
-  const style = {
-    "--sidebar-width": "14rem",
-    "--sidebar-width-icon": "4rem",
-  }
-
   const handleGenerateReport = () => {
     console.log("Generating new report...")
   }
@@ -72,19 +64,8 @@ export default function Reports() {
   }
 
   return (
-    <SidebarProvider style={style as React.CSSProperties}>
-      <div className="flex h-screen w-full">
-        <AppSidebar />
-        <div className="flex flex-col flex-1">
-          <header className="flex items-center justify-between p-4 border-b bg-background">
-            <SidebarTrigger />
-            <div className="flex items-center gap-4">
-              <ThemeToggle />
-              <UserAvatar />
-            </div>
-          </header>
-          <main className="flex-1 overflow-auto bg-background">
-            <div className="space-y-6 p-6 max-w-7xl mx-auto">
+    <Layout title="Reports">
+      <div className="space-y-6 p-6 max-w-7xl mx-auto">
               {/* Header */}
               <div className="flex items-center justify-between">
                 <div>
@@ -268,9 +249,6 @@ export default function Reports() {
                 </TabsContent>
               </Tabs>
             </div>
-          </main>
-        </div>
-      </div>
-    </SidebarProvider>
+    </Layout>
   )
 }

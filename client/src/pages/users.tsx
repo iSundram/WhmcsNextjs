@@ -4,10 +4,7 @@ import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { Input } from "@/components/ui/input"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar"
-import { AppSidebar } from "@/components/app-sidebar"
-import { ThemeToggle } from "@/components/theme-toggle"
-import { UserAvatar } from "@/components/user-avatar"
+import { Layout } from "@/components/layout"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Users, UserPlus, Search, Filter, MoreHorizontal, Mail, Phone, Calendar, Shield } from "lucide-react"
 import {
@@ -86,11 +83,6 @@ export default function UsersPage() {
   const [searchTerm, setSearchTerm] = useState("")
   const [selectedTab, setSelectedTab] = useState("all")
 
-  const style = {
-    "--sidebar-width": "14rem",
-    "--sidebar-width-icon": "4rem",
-  }
-
   const filteredUsers = mockUsers.filter(user => {
     const matchesSearch = user.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
                          user.email.toLowerCase().includes(searchTerm.toLowerCase()) ||
@@ -127,19 +119,8 @@ export default function UsersPage() {
   }
 
   return (
-    <SidebarProvider style={style as React.CSSProperties}>
-      <div className="flex h-screen w-full">
-        <AppSidebar />
-        <div className="flex flex-col flex-1">
-          <header className="flex items-center justify-between p-4 border-b bg-background">
-            <SidebarTrigger />
-            <div className="flex items-center gap-4">
-              <ThemeToggle />
-              <UserAvatar />
-            </div>
-          </header>
-          <main className="flex-1 overflow-auto bg-background">
-            <div className="space-y-6 p-6 max-w-7xl mx-auto">
+    <Layout title="Users">
+      <div className="space-y-6 p-6 max-w-7xl mx-auto">
               {/* Header */}
               <div className="flex items-center justify-between">
                 <div>
@@ -293,10 +274,7 @@ export default function UsersPage() {
                   </Tabs>
                 </CardContent>
               </Card>
-            </div>
-          </main>
         </div>
-      </div>
-    </SidebarProvider>
+    </Layout>
   )
 }
