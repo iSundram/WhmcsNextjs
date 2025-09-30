@@ -7,6 +7,7 @@ import {
 } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { useLocation } from "wouter"
+import { useLoading } from "@/contexts/loading-context"
 
 const menuItems = [
   {
@@ -38,9 +39,13 @@ const menuItems = [
 
 export function MobileBottomNav() {
   const [location, navigate] = useLocation()
+  const { startLoading } = useLoading()
 
   const handleNavigationClick = (item: typeof menuItems[0]) => {
-    navigate(item.url)
+    if (location !== item.url) {
+      startLoading()
+      navigate(item.url)
+    }
   }
 
   return (
@@ -62,6 +67,7 @@ export function MobileBottomNav() {
                   : "text-muted-foreground"
               )}
               data-testid={`mobile-nav-${item.title.toLowerCase()}`}
+              data-clickable="true"
             >
               <Icon className="h-5 w-5 mb-1" />
               <span className="text-xs font-medium truncate leading-none">

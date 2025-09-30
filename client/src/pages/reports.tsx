@@ -75,11 +75,11 @@ export default function Reports() {
                   </p>
                 </div>
                 <div className="flex gap-2">
-                  <Button variant="outline">
+                  <Button variant="outline" data-clickable="true">
                     <Filter className="mr-2 h-4 w-4" />
                     Filter
                   </Button>
-                  <Button onClick={handleGenerateReport}>
+                  <Button onClick={handleGenerateReport} data-clickable="true">
                     <FileText className="mr-2 h-4 w-4" />
                     Generate Report
                   </Button>

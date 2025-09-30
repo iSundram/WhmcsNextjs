@@ -4,6 +4,9 @@ import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { ThemeProvider } from "@/components/theme-provider";
+import { LoadingProvider } from "@/contexts/loading-context";
+import { GoogleProgressBar } from "@/components/google-progress-bar";
+import { GlobalClickHandler } from "@/components/global-click-handler";
 import Home from "@/pages/home";
 import Reports from "@/pages/reports";
 import Users from "@/pages/users";
@@ -29,8 +32,12 @@ function App() {
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
         <ThemeProvider defaultTheme="dark">
-          <Toaster />
-          <Router />
+          <LoadingProvider>
+            <GoogleProgressBar />
+            <GlobalClickHandler />
+            <Toaster />
+            <Router />
+          </LoadingProvider>
         </ThemeProvider>
       </TooltipProvider>
     </QueryClientProvider>

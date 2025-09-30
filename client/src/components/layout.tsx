@@ -32,8 +32,12 @@ export function Layout({ children, title = "DashVault" }: LayoutProps) {
             <h1 className="text-lg font-semibold">{title}</h1>
           </div>
           <div className="flex items-center gap-4">
-            <ThemeToggle />
-            <UserAvatar />
+            <div data-clickable="true">
+              <ThemeToggle />
+            </div>
+            <div data-clickable="true">
+              <UserAvatar />
+            </div>
           </div>
         </header>
         <main className="flex-1 overflow-auto bg-background pb-16">
@@ -54,10 +58,16 @@ export function Layout({ children, title = "DashVault" }: LayoutProps) {
             className="flex items-center justify-between p-4 border-b bg-background"
             data-testid="header-main"
           >
-            <SidebarTrigger data-testid="button-sidebar-toggle" />
+            <div data-clickable="true">
+              <SidebarTrigger data-testid="button-sidebar-toggle" />
+            </div>
             <div className="flex items-center gap-4">
-              <ThemeToggle />
-              <UserAvatar />
+              <div data-clickable="true">
+                <ThemeToggle />
+              </div>
+              <div data-clickable="true">
+                <UserAvatar />
+              </div>
             </div>
           </header>
           <main className="flex-1 overflow-auto bg-background">

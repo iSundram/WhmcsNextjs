@@ -16,6 +16,7 @@ import {
   SidebarMenuItem,
 } from "@/components/ui/sidebar"
 import { useLocation } from "wouter"
+import { useLoading } from "@/contexts/loading-context"
 import { cn } from "@/lib/utils"
 
 // todo: remove mock functionality - replace with real navigation data
@@ -53,10 +54,14 @@ interface AppSidebarProps {
 
 export function AppSidebar({ collapsed = false }: AppSidebarProps) {
   const [location, navigate] = useLocation()
+  const { startLoading } = useLoading()
 
   const handleNavigationClick = (item: typeof menuItems[0]) => {
     console.log(`Navigating to: ${item.title}`)
-    navigate(item.url)
+    if (location !== item.url) {
+      startLoading()
+      navigate(item.url)
+    }
   }
 
   return (
@@ -74,6 +79,7 @@ export function AppSidebar({ collapsed = false }: AppSidebarProps) {
                     <SidebarMenuButton 
                       onClick={() => handleNavigationClick(item)}
                       data-testid={`link-${item.title.toLowerCase()}`}
+                      data-clickable="true"
                       className={cn(
                         isActive && "bg-sidebar-accent text-sidebar-accent-foreground"
                       )}
