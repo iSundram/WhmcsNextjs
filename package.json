@@ -1,8 +1,17 @@
 {
-  "name": "rest-express",
+  "name": "dashvault",
   "version": "1.0.0",
+  "description": "A comprehensive, modern business dashboard built with React, TypeScript, and advanced UI components",
   "type": "module",
   "license": "MIT",
+  "author": "DashVault Team",
+  "keywords": [
+    "dashboard",
+    "react", 
+    "typescript",
+    "business",
+    "analytics"
+  ],
   "scripts": {
     "dev": "NODE_ENV=development tsx server/index.ts",
     "build": "vite build && esbuild server/index.ts --platform=node --packages=external --bundle --format=esm --outdir=dist",
@@ -97,7 +106,7 @@
     "postcss": "^8.4.47",
     "tailwindcss": "^3.4.17",
     "tsx": "^4.20.5",
-    "typescript": "5.6.3",
+    "typescript": "^5.6.3",
     "vite": "^5.4.20"
   },
   "optionalDependencies": {

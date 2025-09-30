@@ -3,7 +3,7 @@ import { SidebarProvider } from '@/components/ui/sidebar'
 
 export default function AppSidebarExample() {
   const style = {
-    "--sidebar-width": "20rem",
+    "--sidebar-width": "14rem",
     "--sidebar-width-icon": "4rem",
   }
 

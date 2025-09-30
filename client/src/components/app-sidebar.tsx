@@ -1,5 +1,4 @@
 import {
-  BarChart3,
   FileText,
   Home,
   Settings,
@@ -15,9 +14,7 @@ import {
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
-  SidebarHeader,
 } from "@/components/ui/sidebar"
-import { Logo } from "./logo"
 
 // todo: remove mock functionality - replace with real navigation data
 const menuItems = [
@@ -25,11 +22,6 @@ const menuItems = [
     title: "Dashboard",
     url: "/",
     icon: Home,
-  },
-  {
-    title: "Analytics",
-    url: "/analytics", 
-    icon: BarChart3,
   },
   {
     title: "Reports",
@@ -64,9 +56,6 @@ export function AppSidebar({ collapsed = false }: AppSidebarProps) {
 
   return (
     <Sidebar collapsible="icon">
-      <SidebarHeader>
-        <Logo collapsed={collapsed} />
-      </SidebarHeader>
       <SidebarContent>
         <SidebarGroup>
           <SidebarGroupLabel>Navigation</SidebarGroupLabel>
