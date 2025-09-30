@@ -1,4 +1,3 @@
-import { useState, useEffect } from "react"
 import { motion } from "framer-motion"
 
 interface ProgressBarProps {
@@ -6,40 +5,25 @@ interface ProgressBarProps {
 }
 
 export function ProgressBar({ isLoading }: ProgressBarProps) {
-  const [progress, setProgress] = useState(0)
-
-  useEffect(() => {
-    if (!isLoading) {
-      setProgress(0)
-      return
-    }
-
-    const interval = setInterval(() => {
-      setProgress((prev) => {
-        if (prev >= 100) return 0
-        return prev + 2
-      })
-    }, 50)
-
-    return () => clearInterval(interval)
-  }, [isLoading])
-
   if (!isLoading) return null
 
   return (
-    <div className="fixed top-0 left-0 right-0 z-50 h-1 bg-background/10">
+    <div className="fixed top-0 left-0 right-0 z-50 h-1 bg-gray-200">
       <motion.div
-        className="h-full bg-primary"
-        style={{
-          width: `${progress}%`,
-        }}
-        initial={{ width: 0 }}
+        className="h-full bg-blue-500"
+        initial={{ x: "-100%", width: "30%" }}
         animate={{
-          width: `${progress}%`,
+          x: ["100%", "-100%"],
         }}
         transition={{
-          duration: 0.1,
-          ease: "linear",
+          duration: 1.5,
+          ease: "easeInOut",
+          repeat: Infinity,
+          repeatType: "loop",
+        }}
+        style={{
+          background: "linear-gradient(90deg, transparent, #3b82f6, transparent)",
+          width: "40%",
         }}
       />
     </div>

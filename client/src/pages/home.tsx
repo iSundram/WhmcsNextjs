@@ -22,8 +22,8 @@ export default function Home() {
 
   // Custom sidebar width for dashboard application
   const style = {
-    "--sidebar-width": "14rem",       // 224px - reduced from 20rem for less width
-    "--sidebar-width-icon": "4rem",   // default icon width
+    "--sidebar-width": "12rem",       // 192px - further reduced for less width
+    "--sidebar-width-icon": "3rem",   // reduced icon width
   }
 
   return (
