@@ -8,20 +8,24 @@ import { LoadingProvider } from "@/contexts/loading-context";
 import { GoogleProgressBar } from "@/components/google-progress-bar";
 import { GlobalClickHandler } from "@/components/global-click-handler";
 import Home from "@/pages/home";
-import Reports from "@/pages/reports";
-import Users from "@/pages/users";
+import Services from "@/pages/services";
+import Domains from "@/pages/domains";
+import Billing from "@/pages/billing";
+import Support from "@/pages/support";
 import Settings from "@/pages/settings";
-import Help from "@/pages/help";
+import Notifications from "@/pages/notifications";
 import NotFound from "@/pages/not-found";
 
 function Router() {
   return (
     <Switch>
       <Route path="/" component={Home} />
-      <Route path="/reports" component={Reports} />
-      <Route path="/users" component={Users} />
+      <Route path="/services" component={Services} />
+      <Route path="/domains" component={Domains} />
+      <Route path="/billing" component={Billing} />
+      <Route path="/support" component={Support} />
+      <Route path="/notifications" component={Notifications} />
       <Route path="/settings" component={Settings} />
-      <Route path="/help" component={Help} />
       <Route component={NotFound} />
     </Switch>
   );

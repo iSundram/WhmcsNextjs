@@ -1,9 +1,10 @@
-import {
-  FileText,
-  Home,
-  Settings,
-  Users,
-  HelpCircle,
+import { Badge } from "@/components/ui/badge"
+import { 
+  Home, 
+  Server, 
+  Globe, 
+  CreditCard, 
+  HelpCircle
 } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { useLocation } from "wouter"
@@ -14,27 +15,32 @@ const menuItems = [
     title: "Home",
     url: "/",
     icon: Home,
+    badge: null
   },
   {
-    title: "Reports",
-    url: "/reports",
-    icon: FileText,
+    title: "Services", 
+    url: "/services",
+    icon: Server,
+    badge: null
   },
   {
-    title: "Users",
-    url: "/users",
-    icon: Users,
+    title: "Domains",
+    url: "/domains", 
+    icon: Globe,
+    badge: 1 // Expiring soon
   },
   {
-    title: "Settings",
-    url: "/settings",
-    icon: Settings,
+    title: "Billing",
+    url: "/billing",
+    icon: CreditCard,
+    badge: 1 // Pending invoice
   },
   {
-    title: "Help",
-    url: "/help",
+    title: "Support",
+    url: "/support",
     icon: HelpCircle,
-  },
+    badge: 2 // Open tickets
+  }
 ]
 
 export function MobileBottomNav() {
@@ -60,7 +66,7 @@ export function MobileBottomNav() {
               key={item.title}
               onClick={() => handleNavigationClick(item)}
               className={cn(
-                "flex flex-col items-center justify-center p-2 rounded-lg transition-colors min-w-0 flex-1",
+                "relative flex flex-col items-center justify-center p-2 rounded-lg transition-colors min-w-0 flex-1",
                 "hover:bg-accent hover:text-accent-foreground",
                 isActive 
                   ? "text-primary bg-primary/10" 
@@ -69,7 +75,17 @@ export function MobileBottomNav() {
               data-testid={`mobile-nav-${item.title.toLowerCase()}`}
               data-clickable="true"
             >
-              <Icon className="h-5 w-5 mb-1" />
+              <div className="relative">
+                <Icon className="h-5 w-5 mb-1" />
+                {item.badge && (
+                  <Badge 
+                    variant="destructive" 
+                    className="absolute -top-1 -right-1 h-4 w-4 rounded-full p-0 text-xs"
+                  >
+                    {item.badge}
+                  </Badge>
+                )}
+              </div>
               <span className="text-xs font-medium truncate leading-none">
                 {item.title}
               </span>
